@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useActionState } from "react"
+import { Suspense, useActionState, useEffect, useRef } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
@@ -10,6 +10,7 @@ import {
   Label,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react"
 import { resetPassword } from "@/lib/auth/actions/reset-password"
 
@@ -23,6 +24,19 @@ function ResetPasswordForm() {
   const searchParams = useSearchParams()
   const token = searchParams.get("token") ?? ""
   const [state, action, pending] = useActionState<State, FormData>(resetAction, {})
+  const lastError = useRef<string | undefined>(undefined)
+  const lastSuccess = useRef<boolean>(false)
+
+  useEffect(() => {
+    if (state?.error && state.error !== lastError.current) {
+      lastError.current = state.error
+      toast.danger(state.error)
+    }
+    if (state?.success && !lastSuccess.current) {
+      lastSuccess.current = true
+      toast.success("Senha alterada com sucesso!")
+    }
+  }, [state])
 
   return (
     <Card className="w-full max-w-sm" variant="default">

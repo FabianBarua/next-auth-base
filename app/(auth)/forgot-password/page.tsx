@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useRef } from "react"
 import Link from "next/link"
 import {
   Button,
@@ -9,6 +9,7 @@ import {
   Label,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react"
 import { forgotPassword } from "@/lib/auth/actions/forgot-password"
 
@@ -20,6 +21,19 @@ function forgotAction(_prev: State, formData: FormData) {
 
 export default function ForgotPasswordPage() {
   const [state, action, pending] = useActionState<State, FormData>(forgotAction, {})
+  const lastError = useRef<string | undefined>(undefined)
+  const lastSuccess = useRef<boolean>(false)
+
+  useEffect(() => {
+    if (state?.error && state.error !== lastError.current) {
+      lastError.current = state.error
+      toast.danger(state.error)
+    }
+    if (state?.success && !lastSuccess.current) {
+      lastSuccess.current = true
+      toast.success("Se o email existir, você receberá um link de recuperação.")
+    }
+  }, [state])
 
   return (
     <Card className="w-full max-w-sm" variant="default">

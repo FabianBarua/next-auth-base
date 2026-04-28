@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect } from "react"
+import { useActionState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Icon } from "@iconify/react"
@@ -12,6 +12,7 @@ import {
   Separator,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react"
 import { register } from "@/lib/auth/actions/register"
 import { googleSignIn } from "@/lib/auth/actions/google-sign-in"
@@ -25,8 +26,18 @@ function registerAction(_prev: State, formData: FormData) {
 export default function RegisterPage() {
   const [state, action, pending] = useActionState<State, FormData>(registerAction, {})
   const router = useRouter()
+  const lastError = useRef<string | undefined>(undefined)
+  const lastSuccess = useRef<boolean>(false)
 
   useEffect(() => {
+    if (state?.error && state.error !== lastError.current) {
+      lastError.current = state.error
+      toast.danger(state.error)
+    }
+    if (state?.success && !lastSuccess.current) {
+      lastSuccess.current = true
+      toast.success("Conta criada com sucesso!")
+    }
     if (state?.success && state?.redirect) {
       router.push(state.redirect)
     }

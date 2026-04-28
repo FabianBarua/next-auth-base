@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useActionState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { Icon } from "@iconify/react"
 import {
@@ -12,6 +12,7 @@ import {
   Separator,
   Spinner,
   TextField,
+  toast,
 } from "@heroui/react"
 import { login } from "@/lib/auth/actions/login"
 import { googleSignIn } from "@/lib/auth/actions/google-sign-in"
@@ -24,6 +25,14 @@ function loginAction(_prev: State, formData: FormData) {
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState<State, FormData>(loginAction, {})
+  const lastError = useRef<string | undefined>(undefined)
+
+  useEffect(() => {
+    if (state?.error && state.error !== lastError.current) {
+      lastError.current = state.error
+      toast.danger(state.error)
+    }
+  }, [state])
 
   return (
     <Card className="w-full max-w-sm" variant="default">

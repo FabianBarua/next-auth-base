@@ -14,7 +14,7 @@ export default auth((req) => {
   // Redirect logged-in users away from auth pages
   if (isLoggedIn && publicAuthRoutes.some((r) => pathname.startsWith(r))) {
     const redirectParam = req.nextUrl.searchParams.get("redirect")
-    const target = redirectParam || "/"
+    const target = redirectParam || (role === "admin" ? "/dashboard" : "/")
     return NextResponse.redirect(new URL(target, req.url))
   }
 
