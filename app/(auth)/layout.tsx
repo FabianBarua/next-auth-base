@@ -10,8 +10,8 @@ export default async function AuthLayout({
   const site = await getSiteConfig()
 
   return (
-    <div className="flex min-h-svh flex-col items-center px-4 py-10">
-      <div className="flex w-full max-w-sm items-center justify-between">
+    <div className="flex min-h-svh min-w-dvw flex-col items-center px-4 py-10">
+      <div className="flex w-full max-w-3xl items-center justify-between">
         <Link
           href="/"
           className="text-lg font-bold tracking-tight text-foreground"

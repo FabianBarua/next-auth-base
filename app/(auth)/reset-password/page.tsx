@@ -41,9 +41,7 @@ function ResetPasswordForm() {
   return (
     <Card className="w-full max-w-sm" variant="default">
       <Card.Header className="items-center text-center">
-        <Card.Title>
-          <h1 className="text-xl font-bold">Nova senha</h1>
-        </Card.Title>
+        <Card.Title className="text-xl font-bold">Nova senha</Card.Title>
         <Card.Description>Define una nueva contraseña para tu cuenta</Card.Description>
       </Card.Header>
       <Card.Content>
@@ -63,13 +61,11 @@ function ResetPasswordForm() {
             <Input placeholder="Mínimo 8 caracteres" variant="secondary" />
           </TextField>
           <Button type="submit" fullWidth isPending={pending}>
-            {pending ? (
+            {({ isPending: p }) => (
               <>
-                <Spinner color="current" size="sm" />
-                Alterando...
+                {p ? <Spinner color="current" size="sm" /> : null}
+                {p ? "Alterando..." : "Alterar senha"}
               </>
-            ) : (
-              "Alterar senha"
             )}
           </Button>
         </form>

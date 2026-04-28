@@ -46,9 +46,7 @@ export default function RegisterPage() {
   return (
     <Card className="w-full max-w-sm" variant="default">
       <Card.Header className="items-center text-center">
-        <Card.Title>
-          <h1 className="text-xl font-bold">Crear conta</h1>
-        </Card.Title>
+        <Card.Title className="text-xl font-bold">Crear conta</Card.Title>
         <Card.Description>Crea tu cuenta para acceder a la plataforma</Card.Description>
       </Card.Header>
       <Card.Content className="flex flex-col gap-5">
@@ -97,13 +95,11 @@ export default function RegisterPage() {
             <Input placeholder="Mínimo 8 caracteres" variant="secondary" />
           </TextField>
           <Button type="submit" fullWidth isPending={pending}>
-            {pending ? (
+            {({ isPending: p }) => (
               <>
-                <Spinner color="current" size="sm" />
-                Criando...
+                {p ? <Spinner color="current" size="sm" /> : null}
+                {p ? "Criando..." : "Criar conta"}
               </>
-            ) : (
-              "Criar conta"
             )}
           </Button>
         </form>

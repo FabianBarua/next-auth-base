@@ -6,7 +6,6 @@ import { Icon } from "@iconify/react"
 import {
   Button,
   Card,
-  FieldError,
   Input,
   Label,
   Separator,
@@ -37,9 +36,7 @@ export default function LoginPage() {
   return (
     <Card className="w-full max-w-sm" variant="default">
       <Card.Header className="items-center text-center">
-        <Card.Title>
-          <h1 className="text-xl font-bold">Entrar</h1>
-        </Card.Title>
+        <Card.Title className="text-xl font-bold">Entrar</Card.Title>
         <Card.Description>Acessa tu cuenta para continuar</Card.Description>
       </Card.Header>
       <Card.Content className="flex flex-col gap-5">
@@ -58,9 +55,7 @@ export default function LoginPage() {
 
         <form action={action} className="flex flex-col gap-4">
           {state?.error && (
-            <FieldError className="text-danger" data-testid="form-error">
-              <p className="text-danger text-sm">{state.error}</p>
-            </FieldError>
+            <p className="text-danger text-sm">{state.error}</p>
           )}
           <TextField name="email" type="email" isRequired>
             <Label>Email</Label>
@@ -71,13 +66,11 @@ export default function LoginPage() {
             <Input placeholder="Sua senha" variant="secondary" />
           </TextField>
           <Button type="submit" fullWidth isPending={pending}>
-            {pending ? (
+            {({ isPending: p }) => (
               <>
-                <Spinner color="current" size="sm" />
-                Entrando...
+                {p ? <Spinner color="current" size="sm" /> : null}
+                {p ? "Entrando..." : "Entrar"}
               </>
-            ) : (
-              "Entrar"
             )}
           </Button>
         </form>

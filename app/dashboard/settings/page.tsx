@@ -52,14 +52,22 @@ export default async function SettingsPage() {
               <span className="text-sm font-medium">Notificaciones por email</span>
               <span className="text-xs text-muted">Próximamente.</span>
             </div>
-            <Switch isDisabled />
+            <Switch isDisabled>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+            </Switch>
           </div>
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col">
               <span className="text-sm font-medium">Modo compacto</span>
               <span className="text-xs text-muted">Próximamente.</span>
             </div>
-            <Switch isDisabled />
+            <Switch isDisabled>
+              <Switch.Control>
+                <Switch.Thumb />
+              </Switch.Control>
+            </Switch>
           </div>
         </Card.Content>
       </Card>

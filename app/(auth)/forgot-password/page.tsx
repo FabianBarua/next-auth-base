@@ -38,9 +38,7 @@ export default function ForgotPasswordPage() {
   return (
     <Card className="w-full max-w-sm" variant="default">
       <Card.Header className="items-center text-center">
-        <Card.Title>
-          <h1 className="text-xl font-bold">Recuperar senha</h1>
-        </Card.Title>
+        <Card.Title className="text-xl font-bold">Recuperar senha</Card.Title>
         <Card.Description>
           Informe seu email para receber o link de recuperação.
         </Card.Description>
@@ -58,13 +56,11 @@ export default function ForgotPasswordPage() {
             <Input placeholder="seu@email.com" variant="secondary" />
           </TextField>
           <Button type="submit" fullWidth isPending={pending}>
-            {pending ? (
+            {({ isPending: p }) => (
               <>
-                <Spinner color="current" size="sm" />
-                Enviando...
+                {p ? <Spinner color="current" size="sm" /> : null}
+                {p ? "Enviando..." : "Enviar"}
               </>
-            ) : (
-              "Enviar"
             )}
           </Button>
         </form>
