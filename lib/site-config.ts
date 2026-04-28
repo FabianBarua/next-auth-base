@@ -9,7 +9,7 @@ export interface SiteConfig {
 }
 
 const DEFAULTS: SiteConfig = {
-  name: "auth",
+  name: "Interbras",
   url: "http://localhost:3000",
   logo: null,
   logoMark: null,

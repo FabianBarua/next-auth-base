@@ -8,7 +8,7 @@ import os
 from playwright.sync_api import sync_playwright, Browser, BrowserContext, Page
 
 BASE_URL = "http://localhost:3000"
-ADMIN_EMAIL = "admin@auth.com"
+ADMIN_EMAIL = "admin@interbras.com"
 ADMIN_PASSWORD = "Admin@2024!Secure"
 
 

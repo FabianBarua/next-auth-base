@@ -12,9 +12,9 @@ describe("renderTemplate", () => {
     const result = renderTemplate(tpl, {
       greeting: "Hi",
       name: "Bob",
-      site: "auth",
+      site: "Interbras",
     })
-    expect(result).toBe("Hi, Bob! Welcome to auth.")
+    expect(result).toBe("Hi, Bob! Welcome to Interbras.")
   })
 
   it("HTML-escapes values by default", () => {

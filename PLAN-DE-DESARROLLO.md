@@ -49,7 +49,7 @@
 ### Theming (THEMING.MD)
 
 - `app/globals.css` define `:root`/`[data-theme="light"]` y `.dark`/`[data-theme="dark"]`.
-- Paleta acento: oklch(76.97% 0.2124 148.67) — verde auth.
+- Paleta acento: oklch(76.97% 0.2124 148.67) — verde Interbras.
 - `next-themes` con `attribute={["class", "data-theme"]}`.
 - Hotkey `D` para alternar tema.
 
