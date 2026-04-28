@@ -3,6 +3,7 @@ import { Card, Kbd } from "@heroui/react"
 import { buttonVariants } from "@heroui/styles"
 import { ThemeSwitch } from "@/components/theme-switch"
 import { getCurrentUser } from "@/lib/auth/get-session"
+import { logout } from "@/lib/auth/actions/logout"
 
 export default async function Page() {
   const user = await getCurrentUser()
@@ -22,7 +23,7 @@ export default async function Page() {
                   Dashboard
                 </Link>
               )}
-              <form action="/api/auth/signout" method="post">
+              <form action={logout}>
                 <button type="submit" className={buttonVariants({ variant: "ghost", size: "sm" })}>
                   Sair
                 </button>
