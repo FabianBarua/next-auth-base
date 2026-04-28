@@ -77,3 +77,4 @@ def admin_page(browser: Browser, admin_storage_state: str):
     yield p
     p.close()
     ctx.close()
+

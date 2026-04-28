@@ -40,7 +40,7 @@ class TestRegisterFlow:
         page.click('button[type="submit"]:has-text("Criar conta")')
 
         # Should show "already registered" error
-        error = page.locator("p.text-destructive")
+        error = page.locator("p.text-danger")
         error.wait_for(state="visible", timeout=10_000)
         assert "cadastrado" in error.inner_text().lower() or "email" in error.inner_text().lower()
 
@@ -51,6 +51,7 @@ class TestRegisterFlow:
         page.fill('input[name="password"]', "short")
         page.click('button[type="submit"]:has-text("Criar conta")')
 
-        error = page.locator("p.text-destructive")
+        error = page.locator("p.text-danger")
         error.wait_for(state="visible", timeout=10_000)
         assert "8" in error.inner_text() or "mínimo" in error.inner_text().lower()
+

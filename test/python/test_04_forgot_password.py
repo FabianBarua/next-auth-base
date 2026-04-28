@@ -11,7 +11,7 @@ class TestForgotPasswordFlow:
         page.fill('input[name="email"]', ADMIN_EMAIL)
         page.click('button[type="submit"]:has-text("Enviar")')
 
-        success = page.locator("p.text-primary")
+        success = page.locator("p.text-success")
         success.wait_for(state="visible", timeout=10_000)
         assert "link" in success.inner_text().lower() or "email" in success.inner_text().lower()
 
@@ -21,7 +21,7 @@ class TestForgotPasswordFlow:
         page.fill('input[name="email"]', "nonexistent@nobody.com")
         page.click('button[type="submit"]:has-text("Enviar")')
 
-        success = page.locator("p.text-primary")
+        success = page.locator("p.text-success")
         success.wait_for(state="visible", timeout=10_000)
         assert success.is_visible()
 
@@ -31,6 +31,7 @@ class TestForgotPasswordFlow:
         page.fill('input[name="password"]', "NewPassword123!")
         page.click('button[type="submit"]:has-text("Alterar senha")')
 
-        error = page.locator("p.text-destructive")
+        error = page.locator("p.text-danger")
         error.wait_for(state="visible", timeout=10_000)
         assert "inválido" in error.inner_text().lower() or "expirado" in error.inner_text().lower()
+

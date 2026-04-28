@@ -32,3 +32,4 @@ class TestMiddlewareProtection:
         admin_page.wait_for_load_state("networkidle")
         # Dashboard layout should show admin name and email
         assert admin_page.locator("text=Admin").first.is_visible()
+

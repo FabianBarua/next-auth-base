@@ -3,6 +3,14 @@
 import { Suspense, useActionState } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
+import {
+  Button,
+  Card,
+  Input,
+  Label,
+  Spinner,
+  TextField,
+} from "@heroui/react"
 import { resetPassword } from "@/lib/auth/actions/reset-password"
 
 type State = { error?: string; success?: boolean }
@@ -17,26 +25,42 @@ function ResetPasswordForm() {
   const [state, action, pending] = useActionState<State, FormData>(resetAction, {})
 
   return (
-    <div>
-      <h1>Nova senha</h1>
-
-      <form action={action}>
-        <input type="hidden" name="token" value={token} />
-        {state?.error && <p>{state.error}</p>}
-        {state?.success && (
-          <p>
-            Senha alterada! <Link href="/login">Fazer login</Link>
-          </p>
-        )}
-        <div>
-          <label htmlFor="password">Nova senha</label>
-          <input id="password" name="password" type="password" placeholder="Mínimo 8 caracteres" required />
-        </div>
-        <button type="submit" disabled={pending}>
-          {pending ? "Alterando..." : "Alterar senha"}
-        </button>
-      </form>
-    </div>
+    <Card className="w-full max-w-sm" variant="default">
+      <Card.Header className="items-center text-center">
+        <Card.Title>
+          <h1 className="text-xl font-bold">Nova senha</h1>
+        </Card.Title>
+        <Card.Description>Define una nueva contraseña para tu cuenta</Card.Description>
+      </Card.Header>
+      <Card.Content>
+        <form action={action} className="flex flex-col gap-4">
+          <input type="hidden" name="token" value={token} />
+          {state?.error && <p className="text-danger text-sm">{state.error}</p>}
+          {state?.success && (
+            <p className="text-success text-sm">
+              Senha alterada!{" "}
+              <Link href="/login" className="font-medium underline">
+                Fazer login
+              </Link>
+            </p>
+          )}
+          <TextField name="password" type="password" isRequired>
+            <Label>Nova senha</Label>
+            <Input placeholder="Mínimo 8 caracteres" variant="secondary" />
+          </TextField>
+          <Button type="submit" fullWidth isPending={pending}>
+            {pending ? (
+              <>
+                <Spinner color="current" size="sm" />
+                Alterando...
+              </>
+            ) : (
+              "Alterar senha"
+            )}
+          </Button>
+        </form>
+      </Card.Content>
+    </Card>
   )
 }
 

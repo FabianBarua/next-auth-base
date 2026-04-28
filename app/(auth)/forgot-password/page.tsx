@@ -2,6 +2,14 @@
 
 import { useActionState } from "react"
 import Link from "next/link"
+import {
+  Button,
+  Card,
+  Input,
+  Label,
+  Spinner,
+  TextField,
+} from "@heroui/react"
 import { forgotPassword } from "@/lib/auth/actions/forgot-password"
 
 type State = { error?: string; success?: boolean }
@@ -14,25 +22,44 @@ export default function ForgotPasswordPage() {
   const [state, action, pending] = useActionState<State, FormData>(forgotAction, {})
 
   return (
-    <div>
-      <h1>Recuperar senha</h1>
-      <p>Informe seu email para receber o link de recuperação.</p>
-
-      <form action={action}>
-        {state?.error && <p>{state.error}</p>}
-        {state?.success && <p>Se o email existir, você receberá um link de recuperação.</p>}
-        <div>
-          <label htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="seu@email.com" required />
-        </div>
-        <button type="submit" disabled={pending}>
-          {pending ? "Enviando..." : "Enviar"}
-        </button>
-      </form>
-
-      <p>
-        <Link href="/login">Voltar ao login</Link>
-      </p>
-    </div>
+    <Card className="w-full max-w-sm" variant="default">
+      <Card.Header className="items-center text-center">
+        <Card.Title>
+          <h1 className="text-xl font-bold">Recuperar senha</h1>
+        </Card.Title>
+        <Card.Description>
+          Informe seu email para receber o link de recuperação.
+        </Card.Description>
+      </Card.Header>
+      <Card.Content>
+        <form action={action} className="flex flex-col gap-4">
+          {state?.error && <p className="text-danger text-sm">{state.error}</p>}
+          {state?.success && (
+            <p className="text-success text-sm">
+              Se o email existir, você receberá um link de recuperação.
+            </p>
+          )}
+          <TextField name="email" type="email" isRequired>
+            <Label>Email</Label>
+            <Input placeholder="seu@email.com" variant="secondary" />
+          </TextField>
+          <Button type="submit" fullWidth isPending={pending}>
+            {pending ? (
+              <>
+                <Spinner color="current" size="sm" />
+                Enviando...
+              </>
+            ) : (
+              "Enviar"
+            )}
+          </Button>
+        </form>
+      </Card.Content>
+      <Card.Footer className="justify-center">
+        <Link href="/login" className="text-sm text-muted hover:text-foreground">
+          Voltar ao login
+        </Link>
+      </Card.Footer>
+    </Card>
   )
 }

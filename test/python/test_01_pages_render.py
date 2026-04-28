@@ -54,3 +54,4 @@ class TestAuthPagesRender:
         assert site_link.is_visible()
         text = site_link.inner_text()
         assert len(text) > 0  # site name is rendered
+

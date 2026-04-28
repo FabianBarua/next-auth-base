@@ -23,7 +23,7 @@ class TestLoginFlow:
         page.click('button[type="submit"]:has-text("Entrar")')
 
         # Should show error message, stay on login
-        error = page.locator("p.text-destructive")
+        error = page.locator("p.text-danger")
         error.wait_for(state="visible", timeout=10_000)
         assert "inválidos" in error.inner_text().lower() or "erro" in error.inner_text().lower()
 
@@ -33,7 +33,7 @@ class TestLoginFlow:
         page.fill('input[name="password"]', "SomePassword123!")
         page.click('button[type="submit"]:has-text("Entrar")')
 
-        error = page.locator("p.text-destructive")
+        error = page.locator("p.text-danger")
         error.wait_for(state="visible", timeout=10_000)
         assert error.is_visible()
 
@@ -47,3 +47,4 @@ class TestLoginFlow:
         # The button should briefly show "Entrando..." (pending state)
         # We just verify the form submitted without JS errors
         page.wait_for_url(lambda url: "/login" not in url, timeout=10_000)
+

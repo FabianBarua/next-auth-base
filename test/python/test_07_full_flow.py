@@ -21,3 +21,4 @@ class TestFullAuthFlow:
         admin_page.goto("/dashboard")
         admin_page.wait_for_url(lambda url: "/login" in url, timeout=10_000)
         assert "/login" in admin_page.url
+

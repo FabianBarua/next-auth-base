@@ -36,3 +36,4 @@ class TestDashboardLayout:
         admin_page.wait_for_load_state("networkidle")
         welcome = admin_page.locator("text=Bienvenido")
         assert welcome.is_visible()
+
