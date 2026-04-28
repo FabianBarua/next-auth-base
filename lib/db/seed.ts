@@ -14,7 +14,7 @@ async function seed() {
   console.log("⏳ Seeding database...")
 
   // 1. Create admin user
-  const adminEmail = "admin@interbras.com"
+  const adminEmail = "admin@auth.com"
   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "Admin@2024!Secure"
   const passwordHash = await bcrypt.hash(adminPassword, 12)
 
@@ -64,7 +64,7 @@ async function seed() {
 
   // 3. Create default settings
   const defaultSettings = [
-    { key: "site.name", value: "Interbras" },
+    { key: "site.name", value: "auth" },
     { key: "site.timezone", value: "America/Sao_Paulo" },
   ]
 

@@ -13,7 +13,7 @@ export default async function Page() {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="flex items-center justify-between border-b border-border/60 px-6 py-4">
-        <span className="text-base font-bold tracking-tight">Interbras</span>
+        <span className="text-base font-bold tracking-tight">auth</span>
         <div className="flex items-center gap-2">
           <ThemeSwitch />
           {user ? (
