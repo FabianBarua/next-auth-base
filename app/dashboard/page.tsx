@@ -5,10 +5,8 @@ export default async function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-bold">Dashboard</h1>
-      <p className="mt-2 text-muted-foreground">
-        Bienvenido, {user?.name ?? "Admin"}.
-      </p>
+      <h1>Dashboard</h1>
+      <p>Bienvenido, {user?.name ?? "Admin"}.</p>
     </div>
   )
 }

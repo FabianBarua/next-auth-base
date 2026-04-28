@@ -3,9 +3,6 @@
 import { useActionState } from "react"
 import Link from "next/link"
 import { forgotPassword } from "@/lib/auth/actions/forgot-password"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 
 type State = { error?: string; success?: boolean }
 
@@ -17,34 +14,24 @@ export default function ForgotPasswordPage() {
   const [state, action, pending] = useActionState<State, FormData>(forgotAction, {})
 
   return (
-    <div className="w-full max-w-sm">
-      <h1 className="mb-2 text-center text-xl font-bold">Recuperar senha</h1>
-      <p className="mb-6 text-center text-sm text-muted-foreground">
-        Informe seu email para receber o link de recuperação.
-      </p>
+    <div>
+      <h1>Recuperar senha</h1>
+      <p>Informe seu email para receber o link de recuperação.</p>
 
-      <form action={action} className="space-y-4">
-        {state?.error && (
-          <p className="text-sm text-destructive">{state.error}</p>
-        )}
-        {state?.success && (
-          <p className="text-sm text-primary">
-            Se o email existir, você receberá um link de recuperação.
-          </p>
-        )}
-        <div className="space-y-1.5">
-          <Label htmlFor="email">Email</Label>
-          <Input id="email" name="email" type="email" placeholder="seu@email.com" required />
+      <form action={action}>
+        {state?.error && <p>{state.error}</p>}
+        {state?.success && <p>Se o email existir, você receberá um link de recuperação.</p>}
+        <div>
+          <label htmlFor="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="seu@email.com" required />
         </div>
-        <Button type="submit" className="w-full" disabled={pending}>
+        <button type="submit" disabled={pending}>
           {pending ? "Enviando..." : "Enviar"}
-        </Button>
+        </button>
       </form>
 
-      <p className="mt-6 text-center">
-        <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground">
-          Voltar ao login
-        </Link>
+      <p>
+        <Link href="/login">Voltar ao login</Link>
       </p>
     </div>
   )

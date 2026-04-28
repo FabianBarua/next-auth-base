@@ -9,13 +9,8 @@ export default async function AuthLayout({
   const site = await getSiteConfig()
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
-      <Link
-        href="/"
-        className="mb-10 text-lg font-bold tracking-tight text-foreground"
-      >
-        {site.name}
-      </Link>
+    <div>
+      <Link href="/">{site.name}</Link>
       {children}
     </div>
   )
